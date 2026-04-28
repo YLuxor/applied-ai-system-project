@@ -1,0 +1,40 @@
+
+==============================
+Schedule for Xaden
+Available time: 35 minutes
+==============================
+
+--- Retrieved Pet-Care Guidance ---
+- Medication tasks should be scheduled consistently and are high priority.
+- Grooming is usually lower priority unless there is a health issue.
+
+--- Today's Schedule ---
+[high] Medication for Mochi - 5 mins
+[low] Grooming for Mochi - 30 mins
+
+--- Why This Plan Was Chosen ---
+PawPal+ used retrieved pet-care guidance to improve this plan.
+Medication was prioritized because retrieved guidance says it should be consistent and high priority.
+Grooming was treated as lower priority because retrieved guidance says it is usually less urgent unless there is a health issue.
+Morning Walk was skipped because it did not fit within the available 35 minutes.
+Feeding was skipped because it did not fit within the available 35 minutes.
+
+==============================
+Schedule for Jordan
+Available time: 60 minutes
+==============================
+
+--- Retrieved Pet-Care Guidance ---
+- If the weather is bad, indoor enrichment such as puzzle feeders, scent games, training practice, and tug can help replace outdoor exercise.
+- Grooming is usually lower priority unless there is a health issue.
+
+--- Today's Schedule ---
+[low] Grooming for Milo - 30 mins
+[high] Feeding for Milo - 10 mins
+[medium] Indoor Enrichment for Milo - 15 mins
+
+--- Why This Plan Was Chosen ---
+PawPal+ used retrieved pet-care guidance to improve this plan.
+Grooming was treated as lower priority because retrieved guidance says it is usually less urgent unless there is a health issue.
+Indoor enrichment was included because retrieved guidance recommends enrichment when outdoor activity is limited.
+Extra Playtime was skipped because it did not fit within the available 60 minutes.

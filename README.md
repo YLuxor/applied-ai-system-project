@@ -1,68 +1,92 @@
-# PawPal+ (Module 2 Project)
+# PawPal+ (AI-Enhanced Pet Care Planner)
 
-You are building **PawPal+**, a Streamlit app that helps a pet owner plan care tasks for their pet.
+## Original Project (Module 2: PawPal)
 
-## Scenario
+This project builds on my earlier work, **PawPal+**, developed in Module 2.  
+The original system modeled pets, owners, and tasks, and generated a daily schedule based on priority and time constraints. It focused on organizing pet care activities but relied entirely on predefined rules without external knowledge.
 
-A busy pet owner needs help staying consistent with pet care. They want an assistant that can:
+---
 
-- Track pet care tasks (walks, feeding, meds, enrichment, grooming, etc.)
-- Consider constraints (time available, priority, owner preferences)
-- Produce a daily plan and explain why it chose that plan
+## Project Summary
 
-Your job is to design the system first (UML), then implement the logic in Python, then connect it to the Streamlit UI.
+PawPal+ is an AI-enhanced pet care planning system that helps pet owners manage daily tasks such as feeding, walking, medication, grooming, and enrichment.
 
-## What you will build
+This version improves the original system by integrating **Retrieval-Augmented Generation (RAG)**. The system retrieves relevant pet-care guidance and uses it to influence scheduling decisions and explain why tasks are prioritized.
 
-Your final app should:
+This makes the system more intelligent, explainable, and adaptable to real-world scenarios.
 
-- Let a user enter basic owner + pet info
-- Let a user add/edit tasks (duration + priority at minimum)
-- Generate a daily schedule/plan based on constraints and priorities
-- Display the plan clearly (and ideally explain the reasoning)
-- Include tests for the most important scheduling behaviors
+---
 
-## Getting started
+## Architecture Overview
 
-### Setup
+The system consists of three main components:
+
+### 1. Core Scheduling System (`pawpal_system.py`)
+- Models pets, tasks, and owners
+- Generates a daily plan based on time constraints and priorities
+- Applies AI-driven adjustments using retrieved knowledge
+
+### 2. RAG System (`rag_system.py`)
+- Loads pet-care knowledge from a local file
+- Retrieves relevant guidance based on the current situation
+- Uses keyword matching for lightweight retrieval
+
+### 3. Application Runner (`main.py`)
+- Simulates a user scenario
+- Runs the scheduler
+- Displays:
+  - Retrieved knowledge
+  - Final schedule
+  - Explanation of decisions
+
+### System Flow:
+User Scenario → RAG retrieves knowledge → Scheduler adjusts plan → Output + Explanation
+
+---
+
+## Setup Instructions
+
+1. Clone the repository:
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate  # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-```
+git clone <your-repo-url>
+cd applied-ai-system-project
 
-## Smarter Scheduling
+## Reliability and Evaluation
 
-The `Scheduler` class has been extended with the following features:
+PawPal+ includes several reliability checks to show that the AI feature works correctly.
 
-- **Priority sorting with a lambda** — `generate_plan()` uses an inline lambda and a `priority_map` dict to sort tasks HIGH → MEDIUM → LOW. Unknown priorities fall safely to the end.
-- **Filter by pet** — `filter_by_pet(pet_name)` returns only the tasks belonging to a specific pet, preserving priority order from the generated plan.
-- **Recurring tasks** — `Task` now has a `frequency` field (`"Once"`, `"Daily"`, `"Weekly"`). Calling `mark_complete()` on a daily task prints a reminder to schedule the next occurrence.
-- **Conflict detection** — `detect_conflicts()` sums all task durations and warns if they exceed the owner's `total_available_time`.
+### Reliability Methods Used
 
-# Testing PawPal+
+1. **Automated Tests**
+   - The project uses 'pytest' to test important scheduling behavior.
+   - Tests check task completion, adding tasks to pets, chronological ordering, recurring tasks, and conflict detection.
 
-Tests are written with **pytest** and live in `tests/test_pawpal.py`. Run them with:
+2. **Logging and Error Handling**
+   - 'rag_system.py' logs when the knowledge base is loaded.
+   - It logs the RAG query and retrieved context.
+   - It handles missing files, empty queries, and missing matches safely.
+
+3. **Human Evaluation**
+   - I reviewed the generated plans to confirm that retrieved guidance actually influenced scheduling.
+   - Example: when the system retrieved indoor enrichment guidance, it changed “Morning Walk” into “Indoor Enrichment (instead of walk).”
+
+### Testing Summary
+
+The system successfully ran end-to-end using 'py main.py'.
+
+The RAG system retrieved pet-care guidance, the scheduler used that guidance to change the plan, and the output showed both the final schedule and explanation.
+
+Current result:
+- Core system runs successfully
+- RAG retrieves knowledge from `data/petcare_knowledge.txt`
+- Retrieved knowledge influences the final schedule
+- Logging confirms the retrieval process
+- Main limitation: keyword-based retrieval may miss useful guidance if the wording does not match
+
+### Full Workflow Demo
+
+Run:
 
 ```bash
-pytest tests/
-```
-
-The test suite covers:
-
-- Marking a task complete and verifying the `completed` flag flips ★★★★★
-- Adding a task to a pet and confirming the task list grows ★★★★★
-- Chronological ordering — `generate_plan()` sorts tasks by `start_time`, earliest first ★★★★☆
-- Recurring daily tasks — completing a `"Daily"` task returns a new task scheduled exactly 24 hours later ★★★★☆
-- **Scheduling overlap detection** — `detect_conflicts()` correctly identifies pairs of tasks whose times overlap, returning them as a list rather than a generic warning ★★★★★
-
-### Suggested workflow
-
-1. Read the scenario carefully and identify requirements and edge cases.
-2. Draft a UML diagram (classes, attributes, methods, relationships).
-3. Convert UML into Python class stubs (no logic yet).
-4. Implement scheduling logic in small increments.
-5. Add tests to verify key behaviors.
-6. Connect your logic to the Streamlit UI in `app.py`.
-7. Refine UML so it matches what you actually built.
+py main.py
